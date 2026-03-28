@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; color: #333; font-size: 13px; }
+        .invoice-header { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .company-info h2 { color: #e74c3c; font-size: 24px; margin: 0 0 5px; }
+        .company-info p { margin: 2px 0; color: #666; font-size: 12px; }
+        .invoice-meta { text-align: right; }
+        .invoice-meta h1 { color: #e74c3c; font-size: 32px; margin: 0; letter-spacing: 3px; }
+        .invoice-meta td { padding: 3px 10px; font-size: 12px; }
+        .invoice-meta td:first-child { font-weight: bold; color: #555; }
+        .bill-to { background: #f8f9fa; padding: 15px; border-left: 4px solid #e74c3c; margin-bottom: 25px; }
+        .bill-to h3 { margin: 0 0 8px; color: #e74c3c; font-size: 12px; text-transform: uppercase; }
+        .bill-to p { margin: 2px 0; }
+        .items-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .items-table th { background: #2c3e50; color: white; padding: 10px; text-align: left; font-size: 12px; }
+        .items-table td { padding: 10px; border-bottom: 1px solid #eee; }
+        .totals { float: right; width: 300px; }
+        .totals table { width: 100%; }
+        .totals td { padding: 6px 10px; }
+        .totals td:last-child { text-align: right; }
+        .grand-total td { font-weight: bold; font-size: 15px; background: #e74c3c; color: white; }
+        .notes { clear: both; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 12px; }
+        .footer { text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; font-size: 11px; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="invoice-header">
+        <div class="company-info">
+            <h2 th:text="${companyName}">Company Name</h2>
+            <p th:text="${companyAddress}">Address</p>
+            <p th:text="${companyEmail}">Email</p>
+            <p th:text="${companyPhone}">Phone</p>
+        </div>
+        <div class="invoice-meta">
+            <h1>INVOICE</h1>
+            <table>
+                <tr><td>Invoice No:</td><td th:text="${invoiceNo}">-</td></tr>
+                <tr><td>Date:</td><td th:text="${invoiceDate}">-</td></tr>
+                <tr><td>Due Date:</td><td th:text="${dueDate}">-</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="bill-to">
+        <h3>Bill To</h3>
+        <p><strong th:text="${clientName}">Client Name</strong></p>
+        <p th:text="${clientAddress}">Address</p>
+        <p th:text="${clientEmail}">Email</p>
+    </div>
+
+    <table class="items-table">
+        <thead>
+            <tr><th>#</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="item, iterStat : ${items}">
+                <td th:text="${iterStat.count}">1</td>
+                <td th:text="${item.description}">Item</td>
+                <td th:text="${item.quantity}">1</td>
+                <td th:text="${item.unitPrice}">0.00</td>
+                <td th:text="${item.total}">0.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <table>
+            <tr><td>Subtotal:</td><td th:text="${subtotal}">0.00</td></tr>
+            <tr><td>Tax (18%):</td><td th:text="${tax}">0.00</td></tr>
+            <tr><td>Discount:</td><td th:text="${discount}">0.00</td></tr>
+            <tr class="grand-total"><td>Total:</td><td th:text="${grandTotal}">0.00</td></tr>
+        </table>
+    </div>
+
+    <div class="notes">
+        <strong>Notes:</strong>
+        <p th:text="${notes}">Payment due within 30 days.</p>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for your business! | <span th:text="${companyName}">Company</span></p>
+    </div>
+</body>
+</html>

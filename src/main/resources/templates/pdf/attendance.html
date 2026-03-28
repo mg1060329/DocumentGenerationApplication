@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; color: #333; }
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h1 { color: #2c3e50; font-size: 22px; margin-bottom: 5px; }
+        .header h2 { color: #7f8c8d; font-size: 16px; font-weight: normal; }
+        .meta-info { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 13px; }
+        .meta-info div { background: #ecf0f1; padding: 8px 15px; border-radius: 5px; }
+        .attendance-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .attendance-table th { background-color: #2c3e50; color: white; padding: 10px 8px; text-align: center; }
+        .attendance-table td { padding: 8px; border: 1px solid #bdc3c7; text-align: center; }
+        .attendance-table tr:nth-child(even) { background-color: #f8f9fa; }
+        .present { color: #27ae60; font-weight: bold; }
+        .absent { color: #e74c3c; font-weight: bold; }
+        .pct-good { color: #27ae60; font-weight: bold; }
+        .pct-average { color: #f39c12; font-weight: bold; }
+        .pct-poor { color: #e74c3c; font-weight: bold; }
+        .footer { margin-top: 30px; text-align: right; font-size: 12px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 th:text="${institutionName}">Institution Name</h1>
+        <h2>Attendance Report - <span th:text="${monthYear}">Month Year</span></h2>
+    </div>
+
+    <div class="meta-info">
+        <div>Class: <strong th:text="${className}">-</strong></div>
+        <div>Subject: <strong th:text="${subjectName}">-</strong></div>
+        <div>Teacher: <strong th:text="${teacherName}">-</strong></div>
+        <div>Total Classes: <strong th:text="${totalClasses}">0</strong></div>
+    </div>
+
+    <table class="attendance-table">
+        <thead>
+            <tr>
+                <th>#</th><th>Student ID</th><th>Student Name</th>
+                <th>Present</th><th>Absent</th><th>Percentage</th><th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="student, iterStat : ${students}">
+                <td th:text="${iterStat.count}">1</td>
+                <td th:text="${student.studentId}">-</td>
+                <td th:text="${student.studentName}">-</td>
+                <td class="present" th:text="${student.presentDays}">0</td>
+                <td class="absent" th:text="${student.absentDays}">0</td>
+                <td th:class="${student.percentage >= 75 ? 'pct-good' : (student.percentage >= 60 ? 'pct-average' : 'pct-poor')}"
+                    th:text="${student.percentage + '%'}">0%</td>
+                <td th:text="${student.percentage >= 75 ? 'Regular' : (student.percentage >= 60 ? 'Average' : 'Irregular')}">-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>Generated on: <span th:text="${generatedDate}">-</span></p>
+    </div>
+</body>
+</html>

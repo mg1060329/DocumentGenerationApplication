@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body { font-family: Georgia, serif; margin: 0; padding: 40px; background: white; }
+        .certificate { border: 15px solid #c8a951; padding: 40px; text-align: center; min-height: 500px; position: relative; }
+        .cert-title { font-size: 14px; letter-spacing: 5px; color: #888; text-transform: uppercase; margin-bottom: 10px; }
+        .cert-heading { font-size: 42px; color: #c8a951; font-weight: bold; margin: 10px 0; }
+        .divider { width: 200px; height: 2px; background: #c8a951; margin: 20px auto; }
+        .presented-to { font-size: 16px; color: #555; margin-bottom: 10px; }
+        .recipient-name { font-size: 36px; color: #2c3e50; font-style: italic; margin: 10px 0; border-bottom: 2px solid #c8a951; display: inline-block; padding-bottom: 5px; }
+        .achievement-text { font-size: 15px; color: #555; margin: 20px auto; max-width: 500px; line-height: 1.6; }
+        .cert-date { font-size: 14px; color: #777; margin-top: 20px; }
+        .signatures { display: flex; justify-content: space-around; margin-top: 50px; }
+        .signature-block { text-align: center; }
+        .signature-line { width: 150px; border-top: 1px solid #333; margin: 0 auto 5px; }
+        .signature-name { font-size: 13px; font-weight: bold; }
+        .signature-title { font-size: 11px; color: #777; }
+        .logo-area { margin-bottom: 20px; }
+        .logo-area img { width: 80px; height: 80px; }
+    </style>
+</head>
+<body>
+    <div class="certificate">
+        <div class="logo-area">
+            <img th:if="${institutionLogo}" th:src="${institutionLogo}" alt="Logo"/>
+        </div>
+        <div class="cert-title">This certificate is proudly presented by</div>
+        <div class="cert-heading" th:text="${institutionName}">Institution Name</div>
+        <div class="divider"></div>
+        <div class="presented-to">This is to certify that</div>
+        <div class="recipient-name" th:text="${recipientName}">Student Name</div>
+        <div class="achievement-text" th:text="${achievementText}">Achievement description.</div>
+        <div class="cert-date">Awarded on: <strong th:text="${awardDate}">Date</strong></div>
+        <div class="signatures">
+            <div class="signature-block">
+                <div class="signature-line"></div>
+                <div class="signature-name" th:text="${principalName}">Principal</div>
+                <div class="signature-title">Principal</div>
+            </div>
+            <div class="signature-block">
+                <div class="signature-line"></div>
+                <div class="signature-name" th:text="${authorityName}">Authority</div>
+                <div class="signature-title" th:text="${authorityTitle}">Title</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
